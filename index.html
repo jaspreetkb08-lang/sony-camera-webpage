@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sony Cyber-shot | Cinematic Scrollytelling</title>
+  <meta name="description" content="A hyper-premium, Apple-level, cinematic scrollytelling landing page for a Sony Cyber-shot compact digital camera.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ultra-minimal glassmorphism navbar -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">Cyber-shot</div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#lens">Lens</a>
+        <a href="#sensor">Sensor</a>
+        <a href="#performance">Performance</a>
+        <a href="#specs">Specs</a>
+        <a href="#buy">Buy</a>
+      </div>
+      <div class="nav-cta">
+        <button class="btn-primary">Explore Cyber-shot</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main container for scrollytelling -->
+  <main class="scroll-container">
+    
+    <!-- Sticky Canvas Background -->
+    <div class="sticky-canvas-container">
+      <!-- Subtle radial gradient behind camera -->
+      <div class="canvas-glow"></div>
+      <canvas id="cameraCanvas"></canvas>
+    </div>
+
+    <!-- Scroll Sections -->
+    <div class="scroll-sections">
+      
+      <!-- 0-15% Hero / Intro -->
+      <section class="scroll-section hero-section" id="overview">
+        <div class="content center-content" data-start="0" data-end="0.15">
+          <h1 class="headline">Sony Cyber-shot</h1>
+          <h2 class="subheadline">Capture every detail.</h2>
+          <p class="description">Precision imaging, redefined for everyday moments.</p>
+        </div>
+      </section>
+
+      <!-- 15-40% Lens Engineering -->
+      <section class="scroll-section lens-section" id="lens">
+        <div class="content left-content" data-start="0.15" data-end="0.40">
+          <h2 class="headline">Engineered optics.</h2>
+          <p class="description">Precision-crafted lens elements capture light with clarity and depth.</p>
+          <p class="description">Every layer is tuned for sharpness, contrast, and true-to-life color.</p>
+        </div>
+      </section>
+
+      <!-- 40-65% Sensor & Processing -->
+      <section class="scroll-section sensor-section" id="sensor">
+        <div class="content right-content" data-start="0.40" data-end="0.65">
+          <h2 class="headline">Intelligent imaging.</h2>
+          <p class="description">Advanced sensor technology captures more light, more detail.</p>
+          <p class="description">Real-time processing delivers speed, accuracy, and stunning results.</p>
+        </div>
+      </section>
+
+      <!-- 65-85% Stability & Performance -->
+      <section class="scroll-section performance-section" id="performance">
+        <div class="content left-content" data-start="0.65" data-end="0.85">
+          <h2 class="headline">Steady. Fast. Reliable.</h2>
+          <p class="description">Optical stabilization keeps every shot sharp.</p>
+          <p class="description">Fast shutter response captures moments exactly as they happen.</p>
+        </div>
+      </section>
+
+      <!-- 85-100% Reassembly & CTA -->
+      <section class="scroll-section cta-section" id="buy">
+        <div class="content center-content" data-start="0.85" data-end="1.0">
+          <h2 class="headline">See the moment. Capture it perfectly.</h2>
+          <h3 class="subheadline">Sony Cyber-shot. Designed for precision.</h3>
+          <div class="cta-group">
+            <button class="btn-primary">Explore Cyber-shot</button>
+            <a href="#specs" class="btn-secondary">View full specs</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

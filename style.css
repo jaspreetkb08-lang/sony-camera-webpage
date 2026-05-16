@@ -1,0 +1,264 @@
+/* CSS Reset and Variables */
+:root {
+  --bg-primary: #050505;
+  --bg-secondary: #0A0A0C;
+  --text-white-90: rgba(255, 255, 255, 0.9);
+  --text-white-60: rgba(255, 255, 255, 0.6);
+  --accent-primary: #0050FF;
+  --accent-secondary: #00D6FF;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-white-90);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Utilities */
+.headline {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  color: var(--text-white-90);
+  text-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+}
+
+.subheadline {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+  color: var(--text-white-90);
+}
+
+.description {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-white-60);
+  max-width: 500px;
+  margin-bottom: 1rem;
+}
+
+/* Navbar - Apple Style Glassmorphism */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  z-index: 100;
+  background: rgba(10, 10, 12, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  opacity: 0; /* Hidden at start */
+  transition: opacity 0.5s ease;
+}
+
+.navbar.visible {
+  opacity: 1;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+.nav-brand {
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--text-white-60);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text-white-90);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: white;
+  border: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 214, 255, 0.4);
+}
+
+.btn-secondary {
+  color: var(--accent-secondary);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.cta-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* Main Container */
+.scroll-container {
+  position: relative;
+  /* 5 sections, 100vh each roughly, let's give it 500vh to scroll through */
+  height: 500vh;
+}
+
+/* Sticky Canvas Background */
+.sticky-canvas-container {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.canvas-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(0, 80, 255, 0.08) 0%, rgba(5, 5, 5, 0) 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+#cameraCanvas {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Object fit applies if it's an image/video, but for canvas we handle drawing. */
+}
+
+/* Scroll Sections */
+.scroll-sections {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none; /* Let clicks pass through to potential canvas interactions if any */
+}
+
+.scroll-section {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  /* We use absolute positioning for content and drive their opacity via JS, 
+     or we space them out. Using spaced out sections allows natural scrolling. */
+}
+
+/* Adjust section positioning so they distribute evenly across the 500vh */
+.hero-section { top: 0; }
+.lens-section { top: 100vh; }
+.sensor-section { top: 200vh; }
+.performance-section { top: 300vh; }
+.cta-section { top: 400vh; }
+
+.content {
+  position: sticky;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 5%;
+  opacity: 0; /* JS will control opacity based on scroll */
+  transition: opacity 0.1s ease-out; /* small transition to smooth out JS updates */
+  pointer-events: auto; /* Re-enable pointer events for text/buttons */
+}
+
+.center-content {
+  text-align: center;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.left-content {
+  text-align: left;
+  max-width: 40%;
+  margin-left: 5%;
+}
+
+.right-content {
+  text-align: right;
+  max-width: 40%;
+  margin-left: auto;
+  margin-right: 5%;
+}
+
+/* Specific Content Alignments */
+.hero-section .content { top: 20%; transform: none; } /* Slightly higher for hero */
+.cta-section .content { top: 80%; transform: translateY(-100%); } /* Slightly lower for final */
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  
+  .left-content, .right-content {
+    max-width: 90%;
+    margin: 0 auto;
+    text-align: center;
+    position: absolute;
+    bottom: 10%;
+    top: auto;
+    transform: none;
+  }
+}
